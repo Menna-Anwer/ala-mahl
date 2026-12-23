@@ -16,6 +16,14 @@
   </div>
   <div class="row g-4">
     <div class="col-lg-8">
+      <app-session-timer
+        [sessionId]="s.id"
+        [plannedMinutes]="s.minutes"
+        [loggedMinutes]="s.spentMinutes ?? 0"
+        [saving]="store.saving()"
+        [note]="timerMessage()"
+        (finished)="logTime($event)"
+      />
       <app-shared-card title="دفتر الفهم"
         ><form [formGroup]="form" (ngSubmit)="save()">
           <app-shared-textarea
