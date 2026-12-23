@@ -7,6 +7,7 @@ import { SharedButton } from '../../../../shared/components/shared-button/shared
 import { StateMessage } from '../../../../shared/components/state-message/state-message';
 import { SharedInput } from '../../../../shared/form-controls/shared-input/shared-input';
 import { SessionCard } from '../../../sessions/components/session-card/session-card';
+import { WeeklyProgress } from '../../components/weekly-progress/weekly-progress';
 import { localDate, weekDays } from '../../../../shared/util/date.util';
 @Component({
   selector: 'app-week',
@@ -18,6 +19,7 @@ import { localDate, weekDays } from '../../../../shared/util/date.util';
     StateMessage,
     SharedInput,
     SessionCard,
+    WeeklyProgress,
   ],
   templateUrl: './week.html',
   styleUrl: './week.scss',
@@ -32,10 +34,6 @@ export class Week {
   readonly weekSessions = computed(() =>
     this.store.sessions().filter((s) => this.days().some((d) => localDate(d) === s.date)),
   );
-  readonly done = computed(
-    () => this.weekSessions().filter((s) => s.status === 'completed').length,
-  );
-  readonly review = computed(() => this.store.sessions().filter((s) => s.needsReview).length);
   changeWeek(delta: number) {
     const d = new Date(this.anchor());
     d.setDate(d.getDate() + delta * 7);
