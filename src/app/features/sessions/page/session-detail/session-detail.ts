@@ -10,6 +10,7 @@ import { SharedTextarea } from '../../../../shared/form-controls/shared-textarea
 import { StateMessage } from '../../../../shared/components/state-message/state-message';
 import { DurationPipe } from '../../../../shared/pipes/duration.pipe';
 import { ConfirmDialog } from '../../../../shared/components/confirm-dialog/confirm-dialog';
+import { SessionTimer } from '../../components/session-timer/session-timer';
 @Component({
   selector: 'app-session-detail',
   imports: [
@@ -22,6 +23,7 @@ import { ConfirmDialog } from '../../../../shared/components/confirm-dialog/conf
     SharedTextarea,
     StateMessage,
     DurationPipe,
+    SessionTimer,
   ],
   templateUrl: './session-detail.html',
   styleUrl: './session-detail.scss',
@@ -36,6 +38,7 @@ export class SessionDetail {
     () => this.store.topics().find((t) => t.id === this.session()?.topicId)?.title ?? '',
   );
   readonly message = signal('');
+  readonly timerMessage = signal('');
   private loaded = false;
   readonly form = new FormGroup({
     understood: new FormControl('', {
@@ -73,6 +76,17 @@ export class SessionDetail {
       this.message.set('الملخص اتحفظ. تقدري ترجعي له في أي وقت.');
     } catch (e) {
       this.message.set((e as Error).message);
+    }
+  }
+  async logTime(minutes: number) {
+    try {
+      await this.store.saveSession({ spentMinutes: minutes }, this.id);
+      const planned = this.session()?.minutes ?? 0;
+      this.timerMessage.set(
+        `اتسجل وقت فعلي ${minutes} دقيقة، والمخطط كان ${planned} دقيقة.`,
+      );
+    } catch (e) {
+      this.timerMessage.set((e as Error).message);
     }
   }
   remove() {

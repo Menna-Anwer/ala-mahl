@@ -11,6 +11,7 @@ export interface StudySession {
   title: string;
   date: string;
   minutes: number;
+  spentMinutes?: number;
   kind: string;
   task: string;
   status: SessionStatus;

@@ -1,0 +1,54 @@
+<section class="progress-card" aria-labelledby="week-progress-title">
+  <div class="top">
+    <div>
+      <h2 id="week-progress-title">تقدّم الأسبوع</h2>
+      <p>اللي خلصتيه من اللي خططتيه، بالساعات مش بالدرجات.</p>
+    </div>
+    @if (data().sessions) {
+      <div class="pct">
+        <strong>{{ data().percent }}%</strong>
+        <span>جلسات مكتملة</span>
+      </div>
+    }
+  </div>
+  @if (data().sessions) {
+    <div class="bar" role="progressbar" [attr.aria-valuenow]="minutesShare()" aria-valuemin="0" aria-valuemax="100">
+      <span [style.width.%]="minutesShare()"></span>
+    </div>
+    <div class="figures">
+      <div>
+        <strong>{{ data().completed }} من {{ data().sessions }}</strong>
+        <span>جلسات مكتملة</span>
+      </div>
+      <div>
+        <strong>{{ data().completedMinutes }} من {{ data().plannedMinutes }}</strong>
+        <span>دقيقة خلصتيها من المخطط</span>
+      </div>
+      <div>
+        <strong>{{ data().spentMinutes }}</strong>
+        <span>دقيقة سجّلتيها بالمؤقت</span>
+      </div>
+      <div>
+        <strong>{{ data().review }}</strong>
+        <span>نقطة للمراجعة</span>
+      </div>
+    </div>
+    <div class="chart" aria-label="دقايق كل يوم في الأسبوع">
+      @for (day of data().days; track day.date) {
+        <div class="col">
+          <div class="track">
+            <span class="planned" [style.height.%]="day.plannedPercent"></span>
+            <span class="done" [style.height.%]="day.completedPercent"></span>
+          </div>
+          <span class="day-label">{{ day.label }}</span>
+        </div>
+      }
+    </div>
+    <p class="legend">
+      <span class="dot planned"></span> مخطط
+      <span class="dot done"></span> خلص
+    </p>
+  } @else {
+    <p class="empty">مفيش جلسات في الأسبوع ده لسه. أول جلسة تتحسب هنا أول ما تضيفيها.</p>
+  }
+</section>

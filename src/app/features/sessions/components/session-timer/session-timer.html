@@ -1,0 +1,49 @@
+<section class="timer" [class.is-running]="timer.running()">
+  <div class="head">
+    <span class="label"><i class="fa-regular fa-clock" aria-hidden="true"></i> مؤقت الجلسة</span>
+    <span class="planned">المخطط: {{ plannedMinutes() }} دقيقة</span>
+  </div>
+  <div class="clock" role="timer" [attr.aria-label]="'الوقت اللي عدّى ' + clock()">{{ clock() }}</div>
+  <div
+    class="bar"
+    role="progressbar"
+    [attr.aria-valuenow]="percent()"
+    aria-valuemin="0"
+    aria-valuemax="100"
+  >
+    <span [style.width.%]="percent()"></span>
+  </div>
+  <p class="hint">{{ hint() }}</p>
+  <div class="actions">
+    @if (timer.running()) {
+      <button type="button" class="main" (click)="pause()">
+        <i class="fa-solid fa-pause" aria-hidden="true"></i> وقّفي مؤقتًا
+      </button>
+    } @else {
+      <button type="button" class="main" (click)="start()">
+        <i class="fa-solid fa-play" aria-hidden="true"></i>
+        {{ timer.started() ? 'كمّلي' : 'ابدأ' }}
+      </button>
+    }
+    @if (timer.started()) {
+      <button type="button" class="ghost" (click)="reset()">
+        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> تصفير
+      </button>
+    }
+    @if (timer.elapsedSeconds() >= 60) {
+      <button type="button" class="save" [disabled]="saving()" (click)="save()">
+        <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+        {{ saving() ? 'بيتحفظ…' : 'احفظي الوقت الفعلي' }}
+      </button>
+    }
+  </div>
+  @if (note()) {
+    <p class="note" role="status">{{ note() }}</p>
+  }
+  @if (loggedMinutes()) {
+    <p class="logged">
+      <i class="fa-solid fa-stopwatch" aria-hidden="true"></i> الوقت الفعلي المحفوظ:
+      {{ loggedMinutes() }} دقيقة
+    </p>
+  }
+</section>
