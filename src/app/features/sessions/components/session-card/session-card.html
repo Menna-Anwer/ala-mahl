@@ -12,6 +12,11 @@
   <h3>{{ session.title }}</h3>
   <p>{{ topic }}</p>
   <div class="meta">{{ session.minutes | studyDuration }} · {{ session.kind }}</div>
+  @if (session.spentMinutes) {
+    <div class="actual">
+      <i class="fa-solid fa-stopwatch" aria-hidden="true"></i> {{ session.spentMinutes }} دقيقة فعلية
+    </div>
+  }
   @if (session.needsReview) {
     <div class="review"><i class="fa-solid fa-rotate" aria-hidden="true"></i> تحتاج مراجعة</div>
   }
