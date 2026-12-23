@@ -13,17 +13,7 @@
 } @else if (store.loading()) {
   <app-state-message title="بنحمّل الخطة…" message="لحظات وتظهر جلساتك." />
 } @else {
-  <div class="stats">
-    <div>
-      <span>جلسات الأسبوع</span><strong>{{ weekSessions().length }}</strong>
-    </div>
-    <div>
-      <span>جلسات مكتملة</span><strong>{{ done() }}</strong>
-    </div>
-    <div>
-      <span>نقاط للمراجعة</span><strong>{{ review() }}</strong>
-    </div>
-  </div>
+  <app-weekly-progress [sessions]="weekSessions()" [days]="days()" />
   <div class="week-toolbar">
     <div class="d-flex gap-2 align-items-center">
       <button class="icon-btn" (click)="changeWeek(-1)" aria-label="الأسبوع السابق">
